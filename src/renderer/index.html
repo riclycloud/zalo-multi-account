@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'" />
+  <title>Zalo Multi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <div id="drag-region"></div>
+    <ul id="accounts" aria-label="Danh sách tài khoản"></ul>
+    <button id="add-btn" class="icon-btn" title="Thêm tài khoản (Ctrl/Cmd+N)" aria-label="Thêm tài khoản">+</button>
+  </aside>
+
+  <main id="empty">
+    <div class="empty-card">
+      <img src="../../build/icon.png" alt="" width="88" height="88" />
+      <h1>Zalo Multi</h1>
+      <p>Đăng nhập nhiều tài khoản Zalo cùng lúc. Mỗi tài khoản có phiên đăng nhập riêng biệt.</p>
+      <button id="empty-add" class="primary">Thêm tài khoản đầu tiên</button>
+    </div>
+  </main>
+
+  <div id="modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <form id="modal-form" class="modal-card">
+      <h2 id="modal-title">Thêm tài khoản</h2>
+      <label for="modal-input">Tên hiển thị</label>
+      <input id="modal-input" type="text" maxlength="40" placeholder="VD: Cá nhân, Công việc, Shop…" autocomplete="off" />
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel">Huỷ</button>
+        <button type="submit" class="primary" id="modal-ok">Thêm</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

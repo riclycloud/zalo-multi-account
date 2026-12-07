@@ -1,0 +1,80 @@
+{
+  "name": "zalo-multi-account",
+  "productName": "Zalo Multi",
+  "version": "1.0.0",
+  "description": "Ứng dụng Zalo đăng nhập nhiều tài khoản cùng lúc cho macOS và Windows",
+  "main": "src/main.js",
+  "author": "Ric Ly",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/gen-icon.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.zalomulti.app",
+    "productName": "Zalo Multi",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.social-networking",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "NSCameraUsageDescription": "Zalo cần camera cho cuộc gọi video.",
+        "NSMicrophoneUsageDescription": "Zalo cần micro cho cuộc gọi và tin nhắn thoại."
+      }
+    },
+    "dmg": {
+      "artifactName": "ZaloMulti-${version}-mac-${arch}.${ext}"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "ZaloMulti-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "ZaloMulti-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}

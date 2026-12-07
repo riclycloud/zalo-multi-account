@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+
+# Secrets / signing — repo is public, never commit these
+.env
+.env.*
+*.p12
+*.pfx
+*.cer
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+electron-builder.env
+.claude/settings.local.json
